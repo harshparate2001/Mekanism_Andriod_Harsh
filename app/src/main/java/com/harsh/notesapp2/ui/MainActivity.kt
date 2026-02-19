@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.harsh.notesapp2.R
 import com.harsh.notesapp2.adapter.NoteAdapter
+import com.harsh.notesapp2.adapter.SwipeToDeleteCallback
 import com.harsh.notesapp2.data.Note
 import com.harsh.notesapp2.databinding.ActivityMainBinding
 import com.harsh.notesapp2.viewmodel.NotesViewModel
@@ -54,11 +55,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        val itemTouchHelperCallback = object : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT) {
-            override fun onMove(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder, target: RecyclerView.ViewHolder): Boolean {
-                return false
-            }
-
+        val swipeToDeleteCallback = object : SwipeToDeleteCallback(this, adapter) {
             override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
                 val position = viewHolder.adapterPosition
                 val note = adapter.getNoteAt(position)
@@ -66,7 +63,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        val itemTouchHelper = ItemTouchHelper(itemTouchHelperCallback)
+        val itemTouchHelper = ItemTouchHelper(swipeToDeleteCallback)
         itemTouchHelper.attachToRecyclerView(binding.notesRecyclerView)
     }
 

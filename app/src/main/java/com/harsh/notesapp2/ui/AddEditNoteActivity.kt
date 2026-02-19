@@ -1,6 +1,8 @@
 package com.harsh.notesapp2.ui
 
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -8,6 +10,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.harsh.notesapp2.R
 import com.harsh.notesapp2.data.Note
 import com.harsh.notesapp2.databinding.ActivityAddEditNoteBinding
 import com.harsh.notesapp2.viewmodel.NotesViewModel
@@ -30,6 +33,9 @@ class AddEditNoteActivity : AppCompatActivity() {
             insets
         }
 
+        setSupportActionBar(binding.toolbar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
         currentNote = intent.getSerializableExtra("note") as? Note
 
         currentNote?.let {
@@ -37,12 +43,27 @@ class AddEditNoteActivity : AppCompatActivity() {
             binding.noteContentEditText.setText(it.content)
         }
 
-        binding.saveButton.setOnClickListener {
-            saveNote()
-        }
-
         onBackPressedDispatcher.addCallback(this) {
             handleBackPress()
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.add_edit_note_menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            android.R.id.home -> {
+                handleBackPress()
+                true
+            }
+            R.id.action_save -> {
+                saveNote()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
         }
     }
 
@@ -66,7 +87,7 @@ class AddEditNoteActivity : AppCompatActivity() {
     }
 
     private fun showSaveChangesDialog() {
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(this, R.style.Theme_App_Dialog)
             .setTitle("Save changes?")
             .setMessage("Do you want to save your changes?")
             .setPositiveButton("Save") { _, _ ->
@@ -80,7 +101,7 @@ class AddEditNoteActivity : AppCompatActivity() {
     }
 
     private fun showDiscardChangesDialog() {
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(this, R.style.Theme_App_Dialog)
             .setTitle("Discard changes?")
             .setMessage("Are you sure you want to discard your changes?")
             .setPositiveButton("Discard") { _, _ ->

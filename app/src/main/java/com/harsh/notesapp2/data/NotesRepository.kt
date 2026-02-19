@@ -2,8 +2,10 @@ package com.harsh.notesapp2.data
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import com.harsh.notesapp2.R
 import com.harsh.notesapp2.viewmodel.SortBy
 import java.util.Date
+import kotlin.random.Random
 
 object NotesRepository {
 
@@ -16,8 +18,18 @@ object NotesRepository {
 
     private var nextId = 1
 
+    private val noteColors = listOf(
+        R.color.noteColor1,
+        R.color.noteColor2,
+        R.color.noteColor3,
+        R.color.noteColor4,
+        R.color.noteColor5,
+        R.color.noteColor6
+    )
+
     fun addNote(title: String, content: String) {
-        val newNote = Note(id = nextId++, title = title, content = content, date = Date())
+        val color = noteColors[Random.nextInt(noteColors.size)]
+        val newNote = Note(id = nextId++, title = title, content = content, date = Date(), color = color)
         val currentNotes = _notes.value?.toMutableList() ?: mutableListOf()
         currentNotes.add(0, newNote)
         _notes.value = currentNotes

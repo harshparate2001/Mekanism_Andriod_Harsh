@@ -2,4 +2,22 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- App Theme Colors -->
+    <color name="colorBackground">#252525</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorToolbar">#3B3B3B</color>
+    <color name="colorFab">#252525</color>
+
+    <!-- Note Colors -->
+    <color name="noteColor1">#FD99FF</color>
+    <color name="noteColor2">#FF9E9E</color>
+    <color name="noteColor3">#91F48F</color>
+    <color name="noteColor4">#FFF599</color>
+    <color name="noteColor5">#9EFFFF</color>
+    <color name="noteColor6">#B69CFF</color>
+
+    <!-- Dialog Colors -->
+    <color name="colorRed">#FF4848</color>
+    <color name="colorGreen">#4CAF50</color>
 </resources>

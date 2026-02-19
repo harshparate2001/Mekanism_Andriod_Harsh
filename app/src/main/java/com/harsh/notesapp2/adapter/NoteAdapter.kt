@@ -2,6 +2,7 @@ package com.harsh.notesapp2.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.harsh.notesapp2.data.Note
 import com.harsh.notesapp2.databinding.NoteItemBinding
@@ -36,6 +37,8 @@ class NoteAdapter(
         fun bind(note: Note) {
             binding.noteTitle.text = note.title
             binding.noteContent.text = note.content
+            (binding.root as? com.google.android.material.card.MaterialCardView)?.setCardBackgroundColor(ContextCompat.getColor(binding.root.context, note.color))
+
             binding.root.setOnClickListener {
                 onNoteClicked(note)
             }

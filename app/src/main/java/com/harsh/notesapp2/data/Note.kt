@@ -7,5 +7,6 @@ data class Note(
     val id: Int,
     val title: String,
     val content: String,
-    val date: Date
+    val date: Date,
+    val color: Int
 ) : Serializable
