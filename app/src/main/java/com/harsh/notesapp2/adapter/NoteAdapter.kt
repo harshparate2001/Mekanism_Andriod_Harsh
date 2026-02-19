@@ -23,6 +23,10 @@ class NoteAdapter(
 
     override fun getItemCount() = notes.size
 
+    fun getNoteAt(position: Int): Note {
+        return notes[position]
+    }
+
     fun updateNotes(newNotes: List<Note>) {
         notes = newNotes
         notifyDataSetChanged()
